@@ -62,9 +62,11 @@ public boolean eat(int food) {
     if (!alive || food <= 0) {
         return false;
     }
-
-    // Проверь лимит 100 и увеличь энергию
-
+    if (food >= 100 - energy) {
+        energy = 100;
+    } else {
+        energy += food;
+    }
     return true;
 }
 
@@ -76,9 +78,11 @@ public void live() {
     if (!alive) {
         return;
     }
-
-    // Вычти metabolism() из energy
-    // При energy <= 0 обнули энергию и измени alive
+    energy -= metabolism();
+    if (energy <= 0) {
+        energy = 0;
+        alive = false;
+    }
 }
 
 public boolean canDivide() {
@@ -89,17 +93,18 @@ public Microbe divide() {
     if (!canDivide()) {
         return null;
     }
-
-    // Раздели энергию на 2
-    // Создай дочерний объект
-    // Установи его поколение и верни объект
-
-    return null; // замени после реализации
+energy /= 2;
+Microbe daughter = new Microbe(name + "-g" + (generation + 1), species, energy, size);
+daughter.generation = generation + 1;
+return daughter;
 }
 
 @Override
 public String toString() {
-    // Собери характеристики в одну строку
-    return "";
+    return name + " | " + species +
+       " | gen " + generation +
+       " | energy " + energy +
+       " | size " + size +
+       " | " + (alive ? "alive" : "dead");
 }
 }
